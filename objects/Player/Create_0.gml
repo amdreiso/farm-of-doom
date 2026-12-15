@@ -1,4 +1,12 @@
 
+enum PlayerState {
+	IDLE,
+	MOVE,
+	FLY,
+}
+
+state = PlayerState.IDLE;
+
 // Camera
 cam = spawn(x, y, 0, Camera);
 cam.target = self;
@@ -22,10 +30,12 @@ inventory = inventory_create(10);
 
 // Weapon
 hands = [WeaponID.PISTOL, undefined];
-handIndex = 0;
+hand_index = 0;
 
 function player_draw_weapon() {
-	var hand = hands[handIndex];
+	if (is_jumping) return;
+	
+	var hand = hands[hand_index];
 	if (hand == undefined) return;
 	var weapon = WEAPON.Get(hand);
 	var angle = point_direction(virtual_position.x, virtual_position.y, mouse_x, mouse_y);
@@ -40,4 +50,7 @@ function player_draw_weapon() {
 }
 
 // Draw
+angle = 0;
 scale = 1;
+xscale = 1;
+yscale = 1;

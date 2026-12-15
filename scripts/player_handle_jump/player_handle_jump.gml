@@ -9,9 +9,10 @@ function player_handle_jump(){
 			is_jumping = false;
 		}
 		
+		
 	} else {
 		scale = lerp(scale, 1, 0.2);
-		jump_offset.y = lerp(jump_offset.y, 0, 0.1);
+		jump_offset.y = lerp(jump_offset.y, 0, 0.3);
 		
 	}
 }
