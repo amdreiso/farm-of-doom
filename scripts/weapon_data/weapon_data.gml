@@ -1,7 +1,8 @@
 function weapon_data(){
 	
 	enum WeaponID {
-		PISTOL
+		PISTOL,
+		PICKAXE,
 	}
 	
 	G WEAPON;
@@ -15,7 +16,11 @@ function weapon_data(){
 	});
 	
 	WEAPON.Register(WeaponID.PISTOL, {
-		
+		sprite: sWeapon_Pistol,
+	});
+	
+	WEAPON.Register(WeaponID.PICKAXE, {
+		sprite: sWeapon_Pickaxe,
 	});
 	
 }

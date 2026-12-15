@@ -64,6 +64,7 @@
     {"id":{"name":"sPlayer_Shadow","path":"sprites/sPlayer_Shadow/sPlayer_Shadow.yy",},},
     {"id":{"name":"sTileSet_World","path":"sprites/sTileSet_World/sTileSet_World.yy",},},
     {"id":{"name":"sWater","path":"sprites/sWater/sWater.yy",},},
+    {"id":{"name":"sWeapon_Pickaxe","path":"sprites/sWeapon_Pickaxe/sWeapon_Pickaxe.yy",},},
     {"id":{"name":"sWeapon_Pistol","path":"sprites/sWeapon_Pistol/sWeapon_Pistol.yy",},},
     {"id":{"name":"tl_world","path":"tilesets/tl_world/tl_world.yy",},},
   ],

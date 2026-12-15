@@ -29,8 +29,8 @@ jump_height = 10;
 inventory = inventory_create(10);
 
 // Weapon
-hands = [WeaponID.PISTOL, undefined];
-hand_index = 0;
+hands = [WeaponID.PISTOL, WeaponID.PICKAXE];
+hand_index = 1;
 
 function player_draw_weapon() {
 	if (is_jumping) return;
@@ -40,12 +40,15 @@ function player_draw_weapon() {
 	var weapon = WEAPON.Get(hand);
 	var angle = point_direction(virtual_position.x, virtual_position.y, mouse_x, mouse_y);
 	
+	var yscl = 1;
+	if (mouse_x < x) yscl = -1;
+	
 	draw_sprite_ext(
 		weapon.components.sprite,
 		0,
 		virtual_position.x,
 		virtual_position.y - sprite_height/2,
-		scale, scale, angle, c_white, 1
+		scale, scale*yscl, angle, c_white, 1
 	);
 }
 
