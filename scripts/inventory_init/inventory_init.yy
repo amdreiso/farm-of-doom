@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"inventory_init",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"inventory_init",
+  "parent":{
+    "name":"libs",
+    "path":"folders/scr/libs.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

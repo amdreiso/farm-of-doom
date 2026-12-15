@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"player_draw",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"player_draw",
+  "parent":{
+    "name":"player",
+    "path":"folders/scr/player.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
