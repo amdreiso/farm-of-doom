@@ -27,6 +27,147 @@ function fovy(){
 function vec2(x=0,y=0){return {x:x,y:y}}
 function vec3(x=0,y=0,z=0){return {x:x,y:y,z:z}}
 
+function settings_init() {
+	G Settings;
+	Settings = settings_get();
+	
+	#macro SETTINGS_FILE "settings.ini"
+}
+
+function settings_get(){
+	// Default settings
+	var stt = {
+		camera : {
+			shakeIntensity: 1,
+		},
+		
+		graphics : {
+			resolution: 0,
+			lighting: false,
+			uiScale: 2,
+		},
+		
+		audio: {
+			volume: 1,
+			music: 0.75,
+			sfx: 1,
+			ui: 1,
+			zoomFalloff: 2,
+		},
+		
+		network: {
+			ip: "127.0.0.1",
+			port: 8080,
+		},
+		
+		language: "english.lang",
+	};
+	
+	return stt;
+}
+
+function ini_write(section, name, value) {
+	if (is_string(value)) {
+		ini_write_string(section, name, value);
+		return true;
+	} else {
+		ini_write_real(section, name, value);
+		return true;
+	}
+}
+
+function ini_save_struct_recursive(struct, section="main") {
+	var names = struct_get_names(struct);
+
+	for (var i = 0; i < array_length(names); i++) {
+		var name = names[i];
+		var val = struct_get(struct, name);
+
+		if (is_struct(val)) {
+			ini_save_struct_recursive(val, name);
+			continue;
+		}
+
+		ini_write(section, name, val);
+	}
+}
+
+function ini_save_struct(struct, section) {
+	var names = struct_get_names(struct);
+
+	for (var i = 0; i < array_length(names); i++) {
+		var name = names[i];
+		var val = struct_get(struct, name);
+
+		ini_write(section, name, val);
+	}
+}
+
+function settings_save() {
+	var file = ini_open(SETTINGS_FILE);
+
+	ini_save_struct_recursive(Settings, "Settings");
+	ini_close();
+
+	//Main.showSavingIcon = 4 * 60;
+}
+
+function ini_read(section, name, value) {
+	if (!ini_section_exists(section)) {
+		print($"INI: trying to read section '{section}' that doesn't exist.");
+		return;
+	}
+	if (!ini_key_exists(section, name)) {
+		print($"INI: trying to read key '{name}' that doesn't exist.");
+		return value;
+	}
+
+	if (is_string(value)) {
+		return ini_read_string(section, name, value);
+	} else {
+		return ini_read_real(section, name, value);
+	}
+}
+
+function ini_read_struct(struct, section) {
+	var names = struct_get_names(struct);
+
+	for (var i = 0; i < array_length(names); i++) {
+		var name = names[i];
+		var defaultvalue = struct_get(struct, name);
+
+		var val = ini_read(section, name, defaultvalue);
+		struct_set(struct, name, val);
+	}
+}
+
+function settings_load() {
+	Settings.graphics.resolution = Resolution.GetHighest();
+	
+	if (!file_exists(SETTINGS_FILE)) return;
+	var file = ini_open(SETTINGS_FILE);
+	
+	var names = struct_get_names(Settings);
+	for (var i = 0; i < array_length(names); i++) {
+		var name = names[i];
+		if (is_struct(Settings[$ name])) {
+			ini_read_struct(Settings[$ name], name);
+			continue;
+		}
+		Settings[$ name] = ini_read("Settings", name, Settings[$ name]);
+	}
+
+	Resolution.Set(Settings.graphics.resolution);
+
+	TRANSLATION.FileRead(Settings.language);
+	TRANSLATION.file = Settings.language;
+	TRANSLATION.index = array_find_index(TRANSLATION.files, function(e){
+		return (e == TRANSLATION.file);
+	});
+
+	ini_close();
+}
+
 function color_trajectory(t, colors) {
 	var segments = array_length(colors) - 1;
 	var pos = clamp(t, 0, 1) * segments;
@@ -132,7 +273,6 @@ function xml_parse(str) {
 
 
 function spawn(x, y, depthOrLayer, obj, vars={}){
-	var fn;
 	if (is_numeric(depthOrLayer)) {
 		return instance_create_depth(x, y, depthOrLayer, obj, vars);
 	} else if (is_string(depthOrLayer)) {
@@ -1161,9 +1301,9 @@ function format_number(n) {
 }
 
 function merge_struct_into_instance(target, struct) {
-  var keys = variable_struct_get_names(struct);
+	var keys = variable_struct_get_names(struct);
 
-  for (var i = 0; i < array_length(keys); i++) {
+	for (var i = 0; i < array_length(keys); i++) {
 		var index = struct_get(struct, keys[i]);
 
 		if (is_method(index)) {
@@ -1171,7 +1311,7 @@ function merge_struct_into_instance(target, struct) {
 			struct_set(struct, keys[i], value);
 		}
 
-    variable_instance_set(target, keys[i], index);
+	    variable_instance_set(target, keys[i], index);
 	}
 
 }
@@ -1190,7 +1330,7 @@ function color_darkness(color, value) {
 	return make_color_hsv(hue, sat, val);
 }
 
-function position_tolerance(xx, yy, tolerance) {
+function position_tolerance(x, y, xx, yy, tolerance) {
 	var t = tolerance;
 	return (x > xx - t && x < xx + t && y > yy - t && y < yy + t);
 }

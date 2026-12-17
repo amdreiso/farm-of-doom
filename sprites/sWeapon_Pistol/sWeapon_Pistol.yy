@@ -20,6 +20,7 @@
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"fab5a99f-72ba-446a-96e4-f1eb96959f82","blendMode":0,"displayName":"default","isLocked":false,"name":"fab5a99f-72ba-446a-96e4-f1eb96959f82","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"945f5865-61dd-4b59-b60c-ca2f208e0d94","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"945f5865-61dd-4b59-b60c-ca2f208e0d94","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sWeapon_Pistol",
   "nineSlice":null,
@@ -75,8 +76,8 @@
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":5,
-    "yorigin":0,
+    "xorigin":4,
+    "yorigin":-2,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

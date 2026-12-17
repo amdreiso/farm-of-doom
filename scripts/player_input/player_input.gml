@@ -1,4 +1,6 @@
 function player_input(){
+	if (!can_move) return;
+	
 	var map = Input.map;
 	
 	var dir = point_direction(

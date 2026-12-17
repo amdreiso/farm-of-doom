@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"weapon_data",
+  "%Name":"item_data",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"weapon_data",
+  "name":"item_data",
   "parent":{
     "name":"data",
     "path":"folders/scr/data.yy",
